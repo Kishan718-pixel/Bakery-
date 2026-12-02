@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome To My World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8fc;
+    color: #393044;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 3px 15px #e9dce5;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #bd5890;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514052;
+    margin-left: 25px;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 9%;
+    gap: 40px;
+    background: linear-gradient(120deg,#fff0f7,#f2eaff);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    background: #fbd8e9;
+    color: #a13d75;
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    line-height: 1.2;
+    color: #49324d;
+}
+
+.hero h1 span {
+    color: #cb659c;
+}
+
+.hero p {
+    margin: 20px 0;
+    line-height: 1.9;
+    color: #746678;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #c45f96;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #8f3f75;
+    transform: translateY(-4px);
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 45% 45% 15px 15px;
+    box-shadow: 15px 15px 0 #e9c5dc;
+}
+
+/* Quotes */
+.quotes {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #a64e83;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #85748a;
+    margin-bottom: 35px;
+}
+
+.quote-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.quote-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #eadde8;
+    transition: .3s;
+}
+
+.quote-card:hover {
+    transform: translateY(-10px);
+}
+
+.quote-card h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.quote-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #75647c;
+    font-style: italic;
+}
+
+/* Gallery */
+.gallery {
+    padding: 60px 8%;
+    background: #fff0f7;
+    text-align: center;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* Form */
+.contact {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.form-box {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 5px 25px #ead9e6;
+}
+
+.form-box input,
+.form-box textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #e4c9dc;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-box input:focus,
+.form-box textarea:focus {
+    border-color: #c45f96;
+    box-shadow: 0 0 5px #e7b2d0;
+}
+
+.form-box textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-box button {
+    width: 100%;
+    font-size: 16px;
+}
+
+/* Output */
+.output {
+    display: none;
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #fce5f1;
+    border-radius: 20px;
+    border: 1px solid #eac1d8;
+}
+
+.output h2 {
+    color: #a13d75;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+footer {
+    background: #49324d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .quote-container,
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">♡ WelcomeWorld</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Join Us</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">✨ A Beautiful Beginning</span>
+
+        <h1>
+            Welcome To
+            <span>Our Beautiful World!</span>
+        </h1>
+
+        <p>
+            "Every day is a new beginning.
+            Take a deep breath, smile and start again."
+
+            Welcome to a place filled with positivity,
+            inspiration, happiness and beautiful memories.
+        </p>
+
+        <a href="#quotes" class="btn">Explore More ♡</a>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900"
+        alt="Beautiful sunset landscape">
+    </div>
+
+</section>
+
+<!-- Quotes -->
+<section class="quotes" id="quotes">
+
+    <h1 class="heading">Words That Inspire ✨</h1>
+
+    <p class="subtitle">
+        A little inspiration can make a big difference.
+    </p>
+
+    <div class="quote-container">
+
+        <div class="quote-card">
+            <h2>🌸</h2>
+            <p>
+                "Believe in yourself and you will be unstoppable."
+            </p>
+        </div>
+
+        <div class="quote-card">
+            <h2>🌈</h2>
+            <p>
+                "Every sunset brings the promise of a new dawn."
+            </p>
+        </div>
+
+        <div class="quote-card">
+            <h2>🦋</h2>
+            <p>
+                "Bloom at your own pace. Beautiful things take time."
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+
+    <h1 class="heading">Beautiful Moments 📸</h1>
+
+    <p class="subtitle">
+        Life is made of little beautiful moments.
+    </p>
+
+    <div class="gallery-container">
+
+        <img
+        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"
+        alt="Beautiful flowers">
+
+        <img
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700"
+        alt="Nature view">
+
+        <img
+        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+        alt="Mountain lake">
+
+    </div>
+
+</section>
+
+<!-- Input Form -->
+<section class="contact" id="contact">
+
+    <h1 class="heading">Let's Connect 💌</h1>
+
+    <p class="subtitle">
+        Enter your details and become a part of our world.
+    </p>
+
+    <div class="form-box">
+
+        <form id="welcomeForm">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Enter Your Name"
+            required>
+
+            <input
+            type="email"
+            id="email"
+            placeholder="Enter Your Email"
+            required>
+
+            <textarea
+            id="message"
+            placeholder="Write Something Beautiful..."
+            required></textarea>
+
+            <button type="submit" class="btn">
+                Submit & Welcome ♡
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Output Section -->
+    <div class="output" id="output">
+
+        <h2 id="resultName"></h2>
+
+        <p id="resultEmail"></p>
+
+        <p id="resultMessage"></p>
+
+        <h3 style="margin-top:15px;color:#a13d75">
+            🌸 You Are Special. Keep Smiling! 🌸
+        </h3>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>Made with ♡ and Creativity | © 2026 WelcomeWorld</p>
+    <p>Keep Smiling • Keep Growing • Keep Shining</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+const form = document.getElementById("welcomeForm");
+
+form.addEventListener("submit", function(event) {
+
+    // Page refresh ko rokna
+    event.preventDefault();
+
+    // Input se values lena
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    // Output me values show karna
+    document.getElementById("resultName").textContent =
+        "Welcome, " + name + "! ❤️";
+
+    document.getElementById("resultEmail").textContent =
+        "Your Email: " + email;
+
+    document.getElementById("resultMessage").textContent =
+        "Your Message: " + message;
+
+    // Output section visible karna
+    document.getElementById("output").style.display = "block";
+
+    // Output tak scroll karna
+    document.getElementById("output").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
